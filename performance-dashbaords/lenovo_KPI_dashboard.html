@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive OKR Dashboard</title>
+    <style>
+        /* --- Basic Setup & Theming --- */
+        :root {
+            --bg-color: #000000;
+            --card-bg: #1c1c1e;
+            --border-color: #3a3a3c;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8e8e93;
+            --goal-color: #0a84ff;
+            --tag-growth-bg: #30d158;
+            --tag-brand-bg: #ff9f0a;
+            --tag-performance-bg: #ffcc00;
+            --tag-ops-bg: #5856d6;
+            --tag-internal-bg: #a2845e;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        /* --- Header --- */
+        .header { text-align: center; margin-bottom: 3rem; }
+        .header h1 { margin: 0; font-size: 2.5rem; }
+        .header p { color: var(--text-secondary); font-size: 1.1rem; margin-top: 0.5rem; }
+
+        /* --- OKR Section Layout --- */
+        .objective-section {
+            margin-bottom: 3.5rem;
+        }
+        .objective-section h2 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .objective-section h2 small {
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        /* --- Dashboard Grid --- */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        /* --- KPI Card --- */
+        .kpi-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        .kpi-top h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+        .category-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+        .tag-growth { background-color: var(--tag-growth-bg); color: #000; }
+        .tag-brand { background-color: var(--tag-brand-bg); color: #000; }
+        .tag-performance { background-color: var(--tag-performance-bg); color: #000; }
+        .tag-ops { background-color: var(--tag-ops-bg); color: #fff; }
+        .tag-internal { background-color: var(--tag-internal-bg); color: #fff; }
+
+        .goal-container { padding-bottom: 1.5rem; }
+        .goal-title {
+            font-size: .9rem; color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem;
+        }
+        .goal-metric { font-size: 1.75rem; font-weight: bold; color: var(--goal-color); }
+
+        /* --- Insights Section --- */
+        .insights-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+        .insights-section h4 {
+            margin: 0 0 .75rem 0; font-size: .9rem; color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: .05em;
+        }
+        .insights-section ul { list-style: none; padding-left: 0; margin: 0; }
+        .insights-section li {
+            font-size: .95rem; color: var(--text-primary);
+            margin-bottom: .75rem; display: flex; align-items: flex-start;
+        }
+        .insights-section li:last-child { margin-bottom: 0; }
+        .insights-section li::before {
+            content: '⚡️'; margin-right: .75rem; font-size: 1rem; line-height: 1.4;
+        }
+        .insight-content strong { display: inline-block; margin-right: .4em; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Comprehensive OKR Dashboard</h1>
+        <p>Actionable Insights Across All Strategic Objectives</p>
+    </header>
+
+    <main id="dashboard-container"></main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const okrData = [
+                {
+                    objective: "Accelerate growth on priority journeys",
+                    category: { name: "Growth", class: "growth" },
+                    keyResults: [
+                        { title: "Lift search-to-lead", goal: "5–12% Increase", insights: [
+                            { source: "Heuristic UX Analysis:", text: "Firecrawl Analysis:Deeply nested URLs (5+ levels) and a lack of critical path clarity harm findability. Simplifying navigation could increase conversion potential significantly." },
+                            { source: "URL Keyword Optimizations:", text: "Many high-intent, transactional keywords like 'laptop deals' (74k volume) and 'lenovo thinkpad' (74k volume) do not rank on page one." },
+                            { source: "Analytics Analysis:", text: "The low bounce rate (39.6%) shows users who land on the right page are highly engaged. Improving search is the most direct way to connect these motivated users with the correct content faster." }
+                        ]},
+                        { title: "Cut time-to-first action", goal: "10–20% Reduction", insights: [
+                            { source: "Lighthouse Analysis:", text: "Mobile Time to Interactive (TTI) is critically slow at 37.4 seconds, the worst among all competitors." },
+                            { source: "Lighthouse Analysis:", text: "The site makes 351 third-party requests on mobile (vs. 15 for HP). Drastically reducing this is the most critical action to improve site speed." },
+                            { source: "Holistic Health Score:", text: "The technical foundation is rated a 5/10 due to 'excessive third-party scripts,' which directly causes long delays." }
+                        ]},
+                        { title: "Raise page conversion on personalized templates", goal: "5–12% Increase", insights: [
+                            { source: "Heuristic UX Analysis:", text: "The site has 'No visible personalization or user recognition capabilities,' making this goal currently unachievable without building the required infrastructure first." },
+                            { source: "Audience Analysis:", text: "The core audience of tech-savvy, younger males interested in gaming presents a prime opportunity for personalized journeys around product lines like Legion." },
+                            { source: "Heuristic UX Analysis:", text: "The presence of 'placeholder content ('UNDEFINED')' and mixed languages damages trust and undermines any personalization effort." }
+                        ]},
+                        { title: "Improve win rate and average deal size", goal: "2–5% Win Rate / 2–4% Deal Size", insights: [
+                            { source: "Heuristic UX Analysis:", text: "Product content features 'Unclear Product Value Differentiation' and lacks compelling business justifications, hindering B2B decision-makers." },
+                            { source: "Brand Content Analysis:", text: "Lenovo's content share for high-value B2B topics like 'Workstations' and 'AI' is significantly lower than competitors." },
+                            { source: "Reddit Perceptions Analysis:", text: "Users demand stronger business justification; the digital experience fails to provide the ROI-focused content needed for enterprise buyers." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Strengthen brand authority and experience",
+                    category: { name: "Brand", class: "brand" },
+                    keyResults: [
+                        { title: "Reach accuracy for AI answers", goal: "80–90% Accuracy", insights: [
+                            { source: "Heuristic UX Analysis:", text: "Content lacks the 'clear structure [and] consistent taxonomies' needed for a reliable AI knowledge base." },
+                            { source: "Brand Content Analysis:", text: "Content coverage is extremely low on strategic topics like Innovation (0.031) and AI (0.103), providing a weak foundation." },
+                            { source: "Firecrawl Analysis:", text: "Deeply nested URLs (5+ levels) for FAQ and support content make it difficult for AI crawlers to discover and ingest the knowledge base." }
+                        ]},
+                        { title: "Grow non-brand organic traffic to key clusters", goal: "5–12% Growth", insights: [
+                            { source: "Trends Analysis:", text: "Brand search interest is low (3-5) compared to HP (13-19) and Apple (100). Focusing on non-branded SEO is crucial." },
+                            { source: "Brand Content Analysis:", text: "A major content gap in 'Innovation' (0.031 vs. Dell's 0.476) is an opportunity to attract new, high-value organic traffic." },
+                            { source: "Keyword Analysis:", text: "High-volume, non-branded topics like 'best laptop' (334k total volume) are under-tapped." }
+                        ]},
+                        { title: "Improve NPS on pilot experiences", goal: "+3 to +6 points", insights: [
+                            { source: "Reddit Perceptions Analysis:", text: "A major negative theme is 'Order Fulfillment and Sales Practices.' Addressing this is critical for improving NPS." },
+                            { source: "Holistic Health Score:", text: "The 'Digital Experience & SEO' is a mediocre 6/10 due to a 'fragmented UX,' which impacts brand perception." },
+                            { source: "Reddit Perceptions Analysis:", text: "'Build Quality and Reliability' is a top positive theme. Highlighting this strength can reinforce brand trust." }
+                        ]},
+                        { title: "Achieve brand consistency on pilot templates", goal: "85–90% Consistency", insights: [
+                            { source: "Heuristic UX Analysis:", text: "There is 'Significant inconsistency in visual design, with placeholder content, mixed languages, and poor information hierarchy.'" },
+                            { source: "Holistic Health Score:", text: "The overall 'Digital Experience' score is a mediocre 6/10 precisely because of this fragmentation, which erodes brand authority." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Speed up and streamline content production",
+                    category: { name: "Operational", class: "ops" },
+                    keyResults: [
+                        { title: "Cut brief-to-publish time", goal: "20–30% Reduction", insights: [
+                            { source: "Heuristic UX Analysis:", text: "Inconsistent brand personality and grammar standards necessitate extensive rework, slowing down publishing." },
+                            { source: "Heuristic UX Analysis:", text: "The lack of modular, reusable content templates means workflows are not scalable." },
+                            { source: "Heuristic UX Analysis:", text: "Content fails basic accessibility checks, adding entire remediation steps to the publishing process." }
+                        ]},
+                        { title: "Achieve content reuse across channels", goal: "15–25% Reuse Rate", insights: [
+                            { source: "Heuristic UX Analysis:", text: "The lack of a 'modular content system with reusable components' is the primary blocker to achieving content reuse at scale." },
+                            { source: "Heuristic UX Analysis:", text: "'Content Inconsistency and Duplication' are widespread, indicating the current workflow actively works against a reuse mindset." }
+                        ]},
+                        { title: "Reduce approval/rework loops", goal: "20–30% Reduction", insights: [
+                            { source: "Heuristic UX Analysis:", text: "The lack of standardized templates means every piece of content requires a full, bespoke review." },
+                            { source: "Heuristic UX Analysis:", text: "Content fails basic quality standards for grammar and accessibility, forcing mandatory rework loops that delay publishing." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Improve performance and discoverability",
+                    category: { name: "Performance", class: "performance" },
+                    keyResults: [
+                        { title: "Reach 'Good' Core Web Vitals on key templates", goal: "55–70% of traffic", insights: [
+                            { source: "Lighthouse Analysis:", text: "Mobile CLS is 0.517 ('Good' is <0.1). Prioritizing the reduction of layout shifts is essential." },
+                            { source: "Lighthouse Analysis:", text: "Mobile LCP is 9,612ms ('Good' is <2,500ms), caused by 446 requests and 15 MB of page weight." },
+                            { source: "Lighthouse Analysis:", text: "Reducing the 351 third-party scripts is the single most impactful action to improve all Core Web Vitals." }
+                        ]},
+                        { title: "Reduce median LCP; keep CLS low", goal: "15–25% LCP Reduction / ≤0.12 CLS", insights: [
+                            { source: "Lighthouse Analysis:", text: "Current mobile LCP (9.6s) and CLS (0.517) show a massive gap to this goal, indicating performance is a critical weakness." },
+                            { source: "Lighthouse Analysis:", text: "The root cause is technical bloat; the site makes 446 total requests on mobile, far exceeding competitors." },
+                            { source: "Holistic Health Score:", text: "The 'Technical Foundation' is a low 5/10 due to 'resource bloat impacting scalability and speed.'" }
+                        ]},
+                        { title: "Build topical clusters; increase impressions/clicks", goal: "3–5 clusters / 5–12% lift", insights: [
+                            { source: "Firecrawl Analysis:", text: "Deeply nested URLs and a lack of critical path clarity harm findability. Simplifying navigation is required for successful topic clusters." },
+                            { source: "Keyword Analysis:", text: "A rich opportunity exists with high-volume clusters around topics like 'sticky keys,' 'safe mode,' and 'hdmi,' which are not being leveraged." }
+                        ]},
+                        { title: "Cut redirect chains/heavy assets", goal: "30–40% Reduction", insights: [
+                             { source: "Lighthouse Analysis:", text: "The site is overloaded with heavy assets, confirmed by a total page weight of over 15 MB." },
+                             { source: "Lighthouse Analysis:", text: "Third-party resources are the biggest issue, with 351 third-party requests on mobile contributing 4.7 MB to the total weight." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Establish unified data and decisioning",
+                    category: { name: "Internal", class: "internal" },
+                    keyResults: [
+                        { title: "Increase addressable profiles for personalization", goal: "10–25% Increase", insights: [
+                             { source: "Heuristic UX Analysis:", text: "'Disconnected experiences' between key journey stages likely lead to siloed data collection, making it difficult to build unified profiles." }
+                        ]},
+                        { title: "Launch executive KPI dashboard", goal: "80–90% weekly usage", insights: [
+                             { source: "Heuristic UX Analysis:", text: "The user's 'Critical path [is not] obvious,' which means tracking a clear conversion funnel for a KPI dashboard would be difficult." }
+                        ]},
+                        { title: "Stand up RAG corpora with high accuracy", goal: "85%+ pass rate", insights: [
+                             { source: "Heuristic UX & Content Analysis:", text: "Unstructured, inconsistent, and topically thin source content makes it nearly impossible to build a reliable RAG corpus." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Prove and scale agentic experiences",
+                    category: { name: "Internal", class: "internal" },
+                    keyResults: [
+                        { title: "Ship pilots by Q2; meet success thresholds", goal: "5–8 pilots / ≥50% success", insights: [
+                            { source: "Executive Summary:", text: "'Substantial technical debt' resulting in slow page loads (9.6s LCP) creates a poor foundation that will cause pilots to fail." }
+                        ]},
+                        { title: "Scale list contributes to incremental pipeline", goal: "≥8–12% of revenue", insights: [
+                            { source: "Heuristic UX Analysis:", text: "The core user journey is already leaking revenue due to high drop-off from poor navigation and unclear B2B value propositions." }
+                        ]}
+                    ]
+                },
+                {
+                    objective: "Drive adoption and operational excellence",
+                    category: { name: "Internal", class: "internal" },
+                    keyResults: [
+                        { title: "Train team on new workflows & design system", goal: "30–50 team members", insights: [
+                            { source: "Heuristic UX Analysis:", text: "The report's recommendation for a 'unified design system' validates that this training is essential to fix widespread inconsistencies." }
+                        ]},
+                        { title: "Resolve 80% of blockers within one sprint", goal: "≤2 weeks", insights: [
+                            { source: "Lighthouse & Exec Summary:", text: "Critical blockers like auditing 350+ third-party scripts or fixing 'substantial technical debt' are large projects, not resolvable in a single sprint. This KR is unrealistic." }
+                        ]}
+                    ]
+                }
+            ];
+
+            const container = document.getElementById('dashboard-container');
+            let objectiveCounter = 1;
+
+            okrData.forEach(okr => {
+                const objectiveTitle = okr.objective;
+                const objectiveNum = `Objective ${objectiveCounter}`;
+
+                const section = document.createElement('section');
+                section.className = 'objective-section';
+                
+                const sectionTitle = document.createElement('h2');
+                sectionTitle.innerHTML = `${objectiveTitle} <small>${objectiveNum}</small>`;
+                section.appendChild(sectionTitle);
+
+                const grid = document.createElement('div');
+                grid.className = 'kpi-grid';
+
+                okr.keyResults.forEach(kr => {
+                    const insightsHTML = (kr.insights?.length)
+                        ? `<div class="insights-section">
+                               <h4>Actionable Insights</h4>
+                               <ul>
+                                 ${kr.insights.map(i => `<li><div class="insight-content"><strong>${i.source}</strong><span>${i.text}</span></div></li>`).join('')}
+                               </ul>
+                           </div>`
+                        : "";
+
+                    const cardHTML = `
+                        <div class="kpi-card">
+                            <div class="kpi-top">
+                                <div class="card-header">
+                                    <h3>${kr.title}</h3>
+                                    <span class="category-tag tag-${okr.category.class}">${okr.category.name}</span>
+                                </div>
+                                <div class="goal-container">
+                                    <div class="goal-title">Goal</div>
+                                    <div class="goal-metric">${kr.goal}</div>
+                                </div>
+                            </div>
+                            ${insightsHTML}
+                        </div>`;
+                    grid.insertAdjacentHTML('beforeend', cardHTML);
+                });
+                
+                section.appendChild(grid);
+                container.appendChild(section);
+                objectiveCounter++;
+            });
+        });
+    </script>
+</body>
+</html>
